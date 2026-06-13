@@ -1,0 +1,178 @@
+@font-face {
+    font-family: 'DungGeunMo';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --bg-color: #0b001a;
+    --primary-color: #ff00ff;
+    --secondary-color: #00ffff;
+    --text-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DungGeunMo', monospace, sans-serif;
+    background-color: var(--bg-color);
+    background-image: 
+        linear-gradient(transparent 95%, rgba(255, 0, 255, 0.25) 95%),
+        linear-gradient(90deg, transparent 95%, rgba(0, 255, 255, 0.25) 95%);
+    background-size: 40px 40px;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* CRT 모니터 스캔라인 효과 */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.8;
+}
+
+.retro-container {
+    text-align: center;
+    z-index: 10;
+    padding: 2rem;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.title-container {
+    margin-bottom: 4rem;
+}
+
+h1 {
+    font-size: 8rem;
+    color: var(--text-color);
+    text-shadow: 
+        5px 5px 0px var(--primary-color),
+        -5px -5px 0px var(--secondary-color);
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: #ffd700;
+    text-shadow: 3px 3px 0px #ff0055;
+    letter-spacing: 2px;
+}
+
+.retro-btn {
+    font-family: 'DungGeunMo', sans-serif;
+    font-size: 2.5rem;
+    padding: 1rem 3rem;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: 5px solid #fff;
+    box-shadow: 
+        8px 8px 0px var(--secondary-color),
+        inset 4px 4px 0px rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.1s;
+    position: relative;
+    overflow: hidden;
+}
+
+.retro-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 
+        10px 10px 0px var(--secondary-color),
+        inset 4px 4px 0px rgba(255,255,255,0.4);
+    background-color: #ff33ff;
+}
+
+.retro-btn:active {
+    transform: translate(6px, 6px);
+    box-shadow: 
+        2px 2px 0px var(--secondary-color),
+        inset 4px 4px 0px rgba(255,255,255,0.4);
+}
+
+.retro-btn span {
+    display: inline-block;
+    animation: blink 1s step-end infinite;
+    margin-left: 10px;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* 글리치 애니메이션 효과 */
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.glitch::before {
+    left: 4px;
+    text-shadow: -2px 0 var(--primary-color);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -4px;
+    text-shadow: -2px 0 var(--secondary-color);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(11px, 9999px, 86px, 0); }
+    10% { clip: rect(21px, 9999px, 48px, 0); }
+    20% { clip: rect(10px, 9999px, 55px, 0); }
+    30% { clip: rect(4px, 9999px, 49px, 0); }
+    40% { clip: rect(27px, 9999px, 34px, 0); }
+    50% { clip: rect(9px, 9999px, 20px, 0); }
+    60% { clip: rect(44px, 9999px, 60px, 0); }
+    70% { clip: rect(12px, 9999px, 45px, 0); }
+    80% { clip: rect(22px, 9999px, 14px, 0); }
+    90% { clip: rect(33px, 9999px, 27px, 0); }
+    100% { clip: rect(58px, 9999px, 18px, 0); }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 5rem; }
+    .subtitle { font-size: 1.2rem; }
+    .retro-btn { font-size: 1.8rem; padding: 0.8rem 2rem; }
+}
